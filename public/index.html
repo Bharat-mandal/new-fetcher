@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>News Fetcher Pro</title>
+    <meta name="description" content="Premium Multi-Source News Dashboard">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:ital,wght@0,300;0,400;0,700;1,300&display=swap" rel="stylesheet">
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="dashboard">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <h2>News Fetcher</h2>
+            </div>
+            <nav class="categories">
+                <p class="nav-title">Menu</p>
+                <button class="nav-btn active" data-view="home" data-category="all">All News</button>
+                <p class="nav-title mt-4">Categories</p>
+                <button class="nav-btn" data-view="category" data-category="india">National</button>
+                <button class="nav-btn" data-view="category" data-category="global">Global</button>
+                <button class="nav-btn" data-view="category" data-category="tech">Technology</button>
+                <button class="nav-btn" data-view="category" data-category="business">Business</button>
+                
+                <p class="nav-title mt-4">Theme</p>
+                <select id="theme-select" class="theme-dropdown">
+                    <option value="system">System Mode</option>
+                    <option value="light">Light Mode</option>
+                    <option value="dark">Dark Mode</option>
+                </select>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Sticky Header -->
+            <header class="top-header">
+                <div style="display: flex; align-items: center; gap: 1rem;">
+                    <button id="sidebar-toggle" class="icon-btn" aria-label="Toggle Sidebar">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="3" y1="12" x2="21" y2="12"></line>
+                            <line x1="3" y1="6" x2="21" y2="6"></line>
+                            <line x1="3" y1="18" x2="21" y2="18"></line>
+                        </svg>
+                    </button>
+                    <div>
+                        <h1 id="page-title" class="page-title">Top Stories</h1>
+                        <p class="subtitle" id="selected-count">0 articles selected</p>
+                    </div>
+                </div>
+                <button id="generate-pdf-btn" class="primary-btn" disabled>
+                    Generate PDF
+                </button>
+            </header>
+
+            <!-- Scrollable Feed -->
+            <div class="feed-container">
+                <!-- HOME VIEW (Masonry + Carousels) -->
+                <div id="view-home" class="view-section hidden">
+                    <section class="content-section">
+                        <div id="masonry-grid" class="masonry-grid"></div>
+                    </section>
+                    
+                    <section class="content-section mt-5">
+                        <h2 class="section-heading">National Updates</h2>
+                        <div id="carousel-india" class="horizontal-scroll"></div>
+                    </section>
+
+                    <section class="content-section mt-5">
+                        <h2 class="section-heading">Global Highlights</h2>
+                        <div id="carousel-global" class="horizontal-scroll"></div>
+                    </section>
+
+                    <section class="content-section mt-5">
+                        <h2 class="section-heading">Technology</h2>
+                        <div id="carousel-tech" class="horizontal-scroll"></div>
+                    </section>
+                    
+                    <section class="content-section mt-5">
+                        <h2 class="section-heading">Business & Markets</h2>
+                        <div id="carousel-business" class="horizontal-scroll"></div>
+                    </section>
+                </div>
+
+                <!-- CATEGORY VIEW (2-Column Grid) -->
+                <div id="view-category" class="view-section hidden">
+                    <div id="category-grid" class="two-column-grid"></div>
+                    <!-- Sentinel for Lazy Loading -->
+                    <div id="scroll-sentinel" class="scroll-sentinel"></div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Hidden PDF template container -->
+    <div id="pdf-container" style="display: none;"></div>
+
+    <!-- PDF Format Modal -->
+    <div id="pdf-modal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <h3 class="modal-title">Select PDF Format</h3>
+            <p class="modal-desc">How would you like the news summaries to be formatted?</p>
+            <div class="modal-actions">
+                <button id="btn-format-paragraph" class="modal-btn">Paragraph</button>
+                <button id="btn-format-bullets" class="modal-btn">Bullet</button>
+            </div>
+            <button id="btn-close-modal" class="modal-close-btn">Cancel</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
